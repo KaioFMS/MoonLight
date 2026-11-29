@@ -10,6 +10,7 @@ def reiniciar_jogo(pontos_verm, pontos_verde, pontos_azul, vida, velocidade, x, 
     pontos_verde = 0
     pontos_azul = 0
     vida = 3
+    velocidade = 0
     x = 25
     y = 25
     x_vermelho = randint(50, 1150)
@@ -22,6 +23,17 @@ def reiniciar_jogo(pontos_verm, pontos_verde, pontos_azul, vida, velocidade, x, 
     y_roxo = randint(90, 650)
     morreu = False
     return pontos_verm, pontos_verde, pontos_azul, vida, velocidade, x, y, x_vermelho, x_verde, x_azul, y_verde, y_azul, y_vermelho, x_roxo, y_roxo, morreu
+
+def movimentacao(x,y, velocidade):
+    if pygame.key.get_pressed()[K_a] or pygame.key.get_pressed()[K_LEFT]:
+        x -= (20 + velocidade)
+    if pygame.key.get_pressed()[K_d] or pygame.key.get_pressed()[K_RIGHT]:
+        x += (20 + velocidade)
+    if pygame.key.get_pressed()[K_w] or pygame.key.get_pressed()[K_UP]:
+        y -= (20 + velocidade)
+    if pygame.key.get_pressed()[K_s] or pygame.key.get_pressed()[K_DOWN]:
+        y += (20 + velocidade)
+    return x, y, velocidade
 
 x = 25
 y = 25
@@ -73,15 +85,7 @@ while True:
             pygame.quit()
             exit()
 
-    #movimentação
-    if pygame.key.get_pressed()[K_a] or pygame.key.get_pressed()[K_LEFT]:
-        x -= (20 + velocidade)
-    if pygame.key.get_pressed()[K_d] or pygame.key.get_pressed()[K_RIGHT]:
-        x += (20 + velocidade)
-    if pygame.key.get_pressed()[K_w] or pygame.key.get_pressed()[K_UP]:
-        y -= (20 + velocidade)
-    if pygame.key.get_pressed()[K_s] or pygame.key.get_pressed()[K_DOWN]:
-        y += (20 + velocidade)
+    x, y, velocidade = movimentacao(x,y,velocidade)
 
     #objetos
     ret_amarelo = pygame.draw.rect(tela, (255, 255, 0), (x, y, 25, 25))
@@ -111,7 +115,7 @@ while True:
             jaera = fonte2.render('WASTED', False, (255, 0, 0))
             rect = jaera.get_rect(center=(700, 350))
             reinicia = fonte3.render("pressione 'r' para reiniciar", False, (255, 255, 0))
-            rect2 = reinicia.get_rect(center=(700, 385))
+            rect2 = reinicia.get_rect(center=(700, 395))
 
             tela.blit(jaera, rect)
             tela.blit(reinicia, rect2)
