@@ -1,7 +1,7 @@
 """
 gerar_sprites.py — Script auxiliar para criar os 9 arquivos PNG (32x32) do Alvor.
 
-Rode este arquivo UMA VEZ na mesma pasta do player.py:
+Rode este arquivo UMA VEZ na mesma pasta do player.py, no terminal:
     python gerar_sprites.py
 
 Ele desenha o Alvor em 16x16 usando listas e dicionários de cores, amplia para
