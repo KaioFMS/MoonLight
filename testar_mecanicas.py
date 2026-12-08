@@ -19,6 +19,9 @@ velocidade_jogador = 4
 x_inicial = 9 * mecanicas.tamanho_tile + 21
 y_inicial = 18 * mecanicas.tamanho_tile + 5
 
+vida = 3
+forma_astral = False
+
 # função que sorteia posições livres do mapa para os coletáveis
 def gerar_posicoes_coletaveis(quantidade):
     caminhos = mecanicas.obter_caminhos_livres(mecanicas.MAPA, mecanicas.tamanho_tile)
@@ -113,13 +116,11 @@ imortal = False
 intangivel = False
 forma_astral = False
 
-pos_cajado_inicial = (9 * mecanicas.tamanho_tile + 24, 17 * mecanicas.tamanho_tile + 4)
-tem_cajado = False
-
 while True:
     relogio.tick(60)
 
     tela.fill((10, 10, 25))
+    mecanicas.desenhar_chao(tela, mecanicas.MAPA, mecanicas.tamanho_tile)
 
     for event in pygame.event.get():
         if event.type == QUIT:
@@ -127,7 +128,7 @@ while True:
 
         if event.type == KEYDOWN:
             # E: troca de fase
-            if event.key == K_e and tem_cajado and perdeu == False and ganhou == False:
+            if event.key == K_e and perdeu == False and ganhou == False:
                 paredes.trocar_fase(pygame.Rect(x, y, tamanho_jogador, tamanho_jogador))
 
             # R: reinicia
@@ -145,7 +146,6 @@ while True:
                 pontos_frag = 0
                 pontos_perg = 0
                 pontos_cristal = 0
-                tem_cajado = False
                 quantidade_frag, quantidade_perg, quantidade_cristal = contar_tipos(lista_coletaveis)
 
     if perdeu == False and ganhou == False:
@@ -165,8 +165,8 @@ while True:
     retangulo_jogador = pygame.draw.rect(tela, (255, 255, 255), (x, y, tamanho_jogador, tamanho_jogador))
 
     for i in lista_coletaveis[:]:
-        lista_coletaveis, retangulo_jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral, tem_cajado = coletaveis.colisao_coletaveis(
-            i, lista_coletaveis, retangulo_jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral, tem_cajado)
+        lista_coletaveis, retangulo_jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral = coletaveis.colisao_coletaveis(
+            i, lista_coletaveis, retangulo_jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral)
 
     total_coletados = pontos_frag + pontos_perg + pontos_cristal
 
@@ -179,9 +179,7 @@ while True:
             ganhou = True
 
     # Textos na tela (na barra superior)
-    if not tem_cajado:
-        texto = fonte.render("Pegue o Cajado!", True, (255, 215, 0))
-    elif paredes.eclipse:
+    if paredes.eclipse:
         texto = fonte.render("ECLIPSE (E para trocar)", True, (255, 255, 255))
     else:
         texto = fonte.render("LUAR (E para trocar)", True, (255, 255, 255))
