@@ -108,6 +108,14 @@ pontos_frag = 0
 pontos_perg = 0
 pontos_cristal = 0
 
+pontos_frag = 0
+pontos_perg = 0
+pontos_cristal = 0
+
+imortal = False
+intangivel = False
+forma_astral = False
+
 while True:
     relogio.tick(60)
 
@@ -153,9 +161,8 @@ while True:
     retangulo_jogador = pygame.draw.rect(tela, (255, 255, 255), (x, y, tamanho_jogador, tamanho_jogador))
 
     for i in lista_coletaveis[:]:
-        lista_coletaveis, pontos_frag, pontos_perg, pontos_cristal, vida, forma_astral = coletaveis.colisao_coletaveis(
-            i, lista_coletaveis, retangulo_jogador, pontos_frag, pontos_perg, pontos_cristal, vida, forma_astral
-        )
+        lista_coletaveis, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral = coletaveis.colisao_coletaveis(
+            i, lista_coletaveis, retangulo_jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral)
 
     total_coletados = pontos_frag + pontos_perg + pontos_cristal
 
@@ -191,3 +198,4 @@ while True:
         tela.blit(texto, (190, 300))
 
     pygame.display.update()
+
