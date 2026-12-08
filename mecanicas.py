@@ -3,17 +3,7 @@ from pygame import *
 
 # =====================================================================
 #  MECÂNICAS: Mapa (640x640), paredes Luar/Eclipse, lava e porta
-#
-#  Esse arquivo NÃO abre janela e NÃO tem o loop do jogo.
-#  Ele só tem as configurações e as classes, para o arquivo principal
-#  importar com: import mecanicas
 # =====================================================================
-
-
-# =====================================================================
-#  CONFIGURAÇÕES
-# =====================================================================
-
 
 # Cores
 cor_parede_mapa = (0, 0, 100)       # paredes do mapa
@@ -55,8 +45,6 @@ colunas = len(MAPA[0])
 comprimento = tamanho_tile * linhas
 largura = tamanho_tile * colunas
 
-
-# Cada parede é uma tupla: (x, y, comprimento, largura)
 # Paredes roxas: só existem no LUAR
 paredes_roxas = [
     (1 * tamanho_tile, 4 * tamanho_tile, 3 * tamanho_tile, tamanho_tile),
@@ -90,23 +78,21 @@ paredes_azuis = [
     (17 * tamanho_tile, 4 * tamanho_tile, 2 * tamanho_tile, tamanho_tile),
 ]
 
-# Paredes fixas extras: caso queira adicionar alguma além do MAPA
 paredes_fixas = []
 
 # Lava
-coletaveis_para_lava = 3     # Quantos coletáveis o jogador precisa pegar para a lava surgir
-velocidade_lava = 0.45       # Pixels por frame (60 frames = 1 segundo). Maior = mais rápido
+coletaveis_para_lava = 3
+velocidade_lava = 0.45
 
-# Porta de saída: fica na abertura do alto do MAPA (colunas 9 e 10)
+# Porta de saída
 posicao_porta = (9 * tamanho_tile, 0, 2 * tamanho_tile, tamanho_tile)
-precisa_todos_coletaveis = True   # A porta só vale depois de pegar todos os coletáveis
+precisa_todos_coletaveis = True
 
 
 # =====================================================================
 #  FUNÇÕES DO MAPA
 # =====================================================================
 
-# guardar as paredes do mapa em uma lista de retângulos
 def obter_paredes(mapa, tamanho_tile):
     paredes = []
     for linha in range(len(mapa)):
@@ -123,7 +109,6 @@ def obter_paredes(mapa, tamanho_tile):
     return paredes
 
 
-# guardar as posições livres (0) do mapa para colocar os coletáveis
 def obter_caminhos_livres(mapa, tamanho_tile):
     caminhos = []
     for linha in range(1, len(mapa) - 2):
@@ -141,7 +126,6 @@ def obter_caminhos_livres(mapa, tamanho_tile):
 # =====================================================================
 
 class Parede:
-    # Classe base: uma parede que sempre existe (parede fixa)
     cor = cor_parede_fixa
 
     def __init__(self, x, y, comprimento_parede, largura_parede, cor_parede=None):
@@ -150,17 +134,14 @@ class Parede:
             self.cor = cor_parede
 
     def ativa(self, eclipse):
-        # A parede fixa está sempre ativa. As filhas mudam isso
         return True
 
     def desenhar(self, tela, eclipse):
-        # Só desenha se estiver ativa na fase atual
         if self.ativa(eclipse):
             pygame.draw.rect(tela, self.cor, self.retangulo)
 
 
 class ParedeRoxa(Parede):
-    # Parede do Luar: só existe quando NÃO é eclipse
     cor = cor_parede_roxa
 
     def ativa(self, eclipse):
@@ -168,7 +149,6 @@ class ParedeRoxa(Parede):
 
 
 class ParedeAzul(Parede):
-    # Parede do Eclipse: só existe quando é eclipse
     cor = cor_parede_azul
 
     def ativa(self, eclipse):
@@ -176,33 +156,27 @@ class ParedeAzul(Parede):
 
 
 class GerenciadorDeParedes:
-    # Guarda todas as paredes (do mapa e das fases) e controla Luar e Eclipse
     def __init__(self):
         self.paredes = []
 
-        # Adiciona as paredes da matriz MAPA
         paredes_do_mapa = obter_paredes(MAPA, tamanho_tile)
         for retangulo in paredes_do_mapa:
             self.paredes.append(
                 Parede(retangulo.x, retangulo.y, retangulo.width, retangulo.height, cor_parede_mapa)
             )
 
-        # Adiciona paredes fixas extras (se houver)
         for item in paredes_fixas:
             self.paredes.append(Parede(*item))
 
-        # Adiciona paredes roxas (Luar)
         for item in paredes_roxas:
             self.paredes.append(ParedeRoxa(*item))
 
-        # Adiciona paredes azuis (Eclipse)
         for item in paredes_azuis:
             self.paredes.append(ParedeAzul(*item))
 
-        self.eclipse = False    # False = Luar, True = Eclipse
+        self.eclipse = False
 
     def paredes_bloqueando(self):
-        # Devolve a lista de retangulos das paredes ativas agora
         retangulos = []
         for parede in self.paredes:
             if parede.ativa(self.eclipse):
@@ -211,13 +185,11 @@ class GerenciadorDeParedes:
         return retangulos
 
     def trocar_fase(self, retangulo_jogador):
-        # Chame quando apertar o E
         paredes_que_aparecem = []
         for parede in self.paredes:
             if parede.ativa(not self.eclipse):
                 paredes_que_aparecem.append(parede.retangulo)
 
-        # Se o jogador estiver no lugar onde a parede ia aparecer, não deixa trocar
         if retangulo_jogador.collidelist(paredes_que_aparecem) != -1:
             return
 
@@ -232,12 +204,11 @@ class GerenciadorDeParedes:
 
 
 class Lava:
-    # A lava que surge depois de pegar alguns coletáveis e sobe até o topo
     def __init__(self):
         self.velocidade = velocidade_lava
         self.coletaveis_necessarios = coletaveis_para_lava
         self.ativa = False
-        self.y = largura    # começa logo abaixo da tela
+        self.y = largura
 
     def atualizar(self, total_coletados):
         if total_coletados >= self.coletaveis_necessarios:
@@ -265,7 +236,6 @@ class Lava:
 
 
 class Porta:
-    # A porta de saída: chegar nela (com os coletáveis pegos) é a vitória
     def __init__(self):
         self.retangulo = pygame.Rect(posicao_porta)
         self.precisa_todos = precisa_todos_coletaveis
@@ -281,6 +251,3 @@ class Porta:
             return False
 
         return True
-
-        self.ativa = False
-        self.y = largura
