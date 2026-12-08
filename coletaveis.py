@@ -64,11 +64,12 @@ def colisao_coletaveis(item, lista_itens, jogador, pontos_frag, pontos_perg, pon
     if jogador_colisao.colliderect(item.rect): 
         if item.tipo == 'fragmento':
             pontos_frag += 1
-            vida = item.recuperar_vida(vida)
+            imortal = item.invencivel(imortal)
         elif item.tipo == 'pergaminho':
             pontos_perg += 1
+            intangivel = item.atravesar_parede(intangivel)
         elif item.tipo == 'cristal':
             pontos_cristal += 1
-            forma_astral = item.e_veloz()
+            forma_astral = item.e_veloz(forma_astral)
         lista_itens.remove(item)
     return lista_itens, jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral
