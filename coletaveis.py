@@ -28,14 +28,15 @@ class Coletavel(pygame.sprite.Sprite):
 
 
 class Fragmento(Coletavel):
-    def recuperar_vida(self, vida):
-        vida += 1
-        return vida
+    def invencivel(self, imortal):
+        imortal = True
+        return imortal
+        
 
 class Pergaminho(Coletavel):
-    def recuperar_vida(self, vida):
-        vida += 1
-        return vida
+    def atravesar_parede(self, intangivel):
+        intangivel = True
+        return intangivel
 
 class Cristal(Coletavel):
     def e_veloz(self):
@@ -58,7 +59,7 @@ def criar_coletaveis(posicoes_coletaveis, coletaveis):
         coletaveis.append(cristal)
     return coletaveis
 
-def colisao_coletaveis(item, lista_itens, jogador, pontos_frag, pontos_perg, pontos_cristal, vida, forma_astral):
+def colisao_coletaveis(item, lista_itens, jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral):
     jogador_colisao = jogador.inflate(10, 10)
     if jogador_colisao.colliderect(item.rect): 
         if item.tipo == 'fragmento':
@@ -70,4 +71,4 @@ def colisao_coletaveis(item, lista_itens, jogador, pontos_frag, pontos_perg, pon
             pontos_cristal += 1
             forma_astral = item.e_veloz()
         lista_itens.remove(item)
-    return lista_itens,pontos_frag, pontos_perg, pontos_cristal, vida, forma_astral
+    return lista_itens, jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral
