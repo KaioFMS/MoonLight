@@ -65,11 +65,17 @@ def colisao_coletaveis(item, lista_itens, jogador, pontos_frag, pontos_perg, pon
         if item.tipo == 'fragmento':
             pontos_frag += 1
             imortal = item.invencivel(imortal)
+            intangivel = False
+            forma_astral = False
         elif item.tipo == 'pergaminho':
             pontos_perg += 1
             intangivel = item.atravesar_parede(intangivel)
+            imortal = False
+            forma_astral = False
         elif item.tipo == 'cristal':
             pontos_cristal += 1
             forma_astral = item.e_veloz(forma_astral)
+            imortal = False
+            intangivel = False
         lista_itens.remove(item)
     return lista_itens, jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral
