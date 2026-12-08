@@ -1,5 +1,6 @@
 import pygame
 from pygame import *
+import os
 
 # =====================================================================
 #  MECÂNICAS: Mapa (640x640), paredes Luar/Eclipse, lava e porta
@@ -120,6 +121,10 @@ def obter_caminhos_livres(mapa, tamanho_tile):
                 caminhos.append((x_centro, y_centro))
     return caminhos
 
+def carregar_textura_lava(tamanho_tile):
+    caminho = os.path.join("assets", "imagem_lava.jpg")
+    imagem = pygame.image.load(caminho).convert()
+    return pygame.transform.scale(imagem, (tamanho_tile, tamanho_tile))
 
 # =====================================================================
 #  CLASSES
@@ -209,6 +214,12 @@ class Lava:
         self.coletaveis_necessarios = coletaveis_para_lava
         self.ativa = False
         self.y = largura
+        self.textura = self._carregar_textura()
+
+    def _carregar_textura(self):
+        caminho = os.path.join("assets", "imagem_lava.jpg")
+        imagem = pygame.image.load(caminho).convert()
+        return pygame.transform.scale(imagem, (tamanho_tile, tamanho_tile))
 
     def atualizar(self, total_coletados):
         if total_coletados >= self.coletaveis_necessarios:
@@ -221,8 +232,13 @@ class Lava:
         return pygame.Rect(0, int(self.y), comprimento, largura)
 
     def desenhar(self, tela):
-        if self.ativa:
-            pygame.draw.rect(tela, cor_lava, self.retangulo())
+        if not self.ativa:
+            return
+
+        y_inicio = int(self.y)
+        for y_tile in range(y_inicio, largura, tamanho_tile):
+            for x_tile in range(0, comprimento, tamanho_tile):
+                tela.blit(self.textura, (x_tile, y_tile))
 
     def tocou(self, retangulo_jogador):
         if self.ativa == False:
