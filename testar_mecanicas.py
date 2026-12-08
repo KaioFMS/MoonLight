@@ -151,17 +151,17 @@ while True:
         x, y = movimentacao(x, y, paredes.paredes_bloqueando())
         lava.atualizar(total_coletados)
 
-    paredes.desenhar(tela)
-    porta.desenhar(tela)
-
+    
     for item in lista_coletaveis:
         item.desenhar(tela)
 
     lava.desenhar(tela)
+    paredes.desenhar(tela)
+    porta.desenhar(tela)
     retangulo_jogador = pygame.draw.rect(tela, (255, 255, 255), (x, y, tamanho_jogador, tamanho_jogador))
 
     for i in lista_coletaveis[:]:
-        lista_coletaveis, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral = coletaveis.colisao_coletaveis(
+        lista_coletaveis, retangulo_jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral = coletaveis.colisao_coletaveis(
             i, lista_coletaveis, retangulo_jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral)
 
     total_coletados = pontos_frag + pontos_perg + pontos_cristal
