@@ -149,6 +149,9 @@ while True:
 
     if perdeu == False and ganhou == False:
         x, y = movimentacao(x, y, paredes.paredes_bloqueando())
+        if y <= 0:
+            y = 0
+
         lava.atualizar(total_coletados)
 
     
@@ -198,4 +201,3 @@ while True:
         tela.blit(texto, (190, 300))
 
     pygame.display.update()
-
