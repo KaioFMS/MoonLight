@@ -89,6 +89,8 @@ velocidade_lava = 0.45
 posicao_porta = (9 * tamanho_tile, 0, 2 * tamanho_tile, tamanho_tile)
 precisa_todos_coletaveis = True
 
+#texturas
+cache_texturas = {}
 
 # =====================================================================
 #  FUNÇÕES DO MAPA
@@ -121,10 +123,21 @@ def obter_caminhos_livres(mapa, tamanho_tile):
                 caminhos.append((x_centro, y_centro))
     return caminhos
 
-def carregar_textura_lava(tamanho_tile):
-    caminho = os.path.join("assets", "imagem_lava.jpg")
-    imagem = pygame.image.load(caminho).convert()
-    return pygame.transform.scale(imagem, (tamanho_tile, tamanho_tile))
+def carregar_textura(nome_arquivo):
+    if nome_arquivo not in cache_texturas:
+        caminho = os.path.join("assets", nome_arquivo)
+        imagem = pygame.image.load(caminho).convert_alpha()
+        cache_texturas[nome_arquivo] = pygame.transform.scale(
+            imagem, (tamanho_tile, tamanho_tile)
+        )
+    return cache_texturas[nome_arquivo]
+
+def desenhar_chao(tela, mapa, tamanho_tile):
+    textura = carregar_textura("chao.png")
+    for linha_idx, linha in enumerate(mapa):
+        for col_idx, codigo in enumerate(linha):
+            if codigo == 0:
+                tela.blit(textura, (col_idx * tamanho_tile, linha_idx * tamanho_tile))
 
 # =====================================================================
 #  CLASSES
@@ -132,22 +145,35 @@ def carregar_textura_lava(tamanho_tile):
 
 class Parede:
     cor = cor_parede_fixa
+    arquivo_textura = "parede.png"
 
     def __init__(self, x, y, comprimento_parede, largura_parede, cor_parede=None):
         self.retangulo = pygame.Rect(x, y, comprimento_parede, largura_parede)
         if cor_parede != None:
             self.cor = cor_parede
+        if self.arquivo_textura:
+            self.textura = carregar_textura(self.arquivo_textura)
+        else:
+            self.textura = None
 
     def ativa(self, eclipse):
         return True
 
     def desenhar(self, tela, eclipse):
-        if self.ativa(eclipse):
-            pygame.draw.rect(tela, self.cor, self.retangulo)
+        if not self.ativa(eclipse):
+            return
 
+        if self.textura is None:
+            pygame.draw.rect(tela, self.cor, self.retangulo)
+            return
+
+        for y in range(self.retangulo.top, self.retangulo.bottom, tamanho_tile):
+            for x in range(self.retangulo.left, self.retangulo.right, tamanho_tile):
+                tela.blit(self.textura, (x, y))
 
 class ParedeRoxa(Parede):
     cor = cor_parede_roxa
+    arquivo_textura = None
 
     def ativa(self, eclipse):
         return not eclipse
@@ -155,6 +181,7 @@ class ParedeRoxa(Parede):
 
 class ParedeAzul(Parede):
     cor = cor_parede_azul
+    arquivo_textura = None
 
     def ativa(self, eclipse):
         return eclipse
