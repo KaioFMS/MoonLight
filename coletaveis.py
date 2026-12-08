@@ -6,8 +6,10 @@ CORES = {
     'fragmento': (220, 50, 50),
     'pergaminho': (50, 200, 80),
     'cristal': (60, 120, 255),
+    'cajado': (200, 180, 50)
 }
 
+pos_cajado = (312, 552)
 class Coletavel(pygame.sprite.Sprite):
     # Essa é a classe dos coletáveis, eles vão ter que ter um nome, um tamanho e um tipo. O tipo e so pra diferenciar nos tres coletaveis
     def __init__(self, name, size, tipo): # por enquanto coloquei como sendo vermelho, verde e azul mas poderia ser pera, abacate e cenoura por exemplo.
@@ -26,6 +28,9 @@ class Coletavel(pygame.sprite.Sprite):
     def desenhar(self, tela):
         pygame.draw.rect(tela, CORES[self.tipo], self.rect)
 
+    
+    def definir_posicao_fixa(self, x, y):
+        self.rect = pygame.Rect(x, y, self.size[0], self.size[1])
 
 class Fragmento(Coletavel):
     def invencivel(self):
@@ -43,8 +48,15 @@ class Cristal(Coletavel):
         forma_astral = True
         return forma_astral
 
+class Cajado(Coletavel):
+    def liberar_poder(self):
+        return True
+
 def criar_coletaveis(posicoes_coletaveis, coletaveis):
     posicoes = list(posicoes_coletaveis)
+    cajado = Cajado('Cajado', (16, 24), 'cajado')
+    cajado.definir_posicao_fixa(pos_cajado[0], pos_cajado[1])
+    coletaveis.append(cajado)
     for i in range(3):
         fragmento = Fragmento(f'Fragmento {i}', (20,20), 'fragmento')
         fragmento.draw_colectable(posicoes)
@@ -59,7 +71,7 @@ def criar_coletaveis(posicoes_coletaveis, coletaveis):
         coletaveis.append(cristal)
     return coletaveis
 
-def colisao_coletaveis(item, lista_itens, jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral):
+def colisao_coletaveis(item, lista_itens, jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral, tem_cajado):
     jogador_colisao = jogador.inflate(10, 10)
     if jogador_colisao.colliderect(item.rect): 
         if item.tipo == 'fragmento':
@@ -77,5 +89,7 @@ def colisao_coletaveis(item, lista_itens, jogador, pontos_frag, pontos_perg, pon
             forma_astral = item.e_veloz()
             imortal = False
             intangivel = False
+        elif item.tipo == 'cajado':
+            tem_cajado = item.liberar_poder()
         lista_itens.remove(item)
-    return lista_itens, jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral
+    return lista_itens, jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral, tem_cajado
