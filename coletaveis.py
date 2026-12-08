@@ -28,13 +28,13 @@ class Coletavel(pygame.sprite.Sprite):
 
 
 class Fragmento(Coletavel):
-    def invencivel(self, imortal):
+    def invencivel(self):
         imortal = True
         return imortal
         
 
 class Pergaminho(Coletavel):
-    def atravesar_parede(self, intangivel):
+    def atravesar_parede(self):
         intangivel = True
         return intangivel
 
@@ -64,17 +64,17 @@ def colisao_coletaveis(item, lista_itens, jogador, pontos_frag, pontos_perg, pon
     if jogador_colisao.colliderect(item.rect): 
         if item.tipo == 'fragmento':
             pontos_frag += 1
-            imortal = item.invencivel(imortal)
+            imortal = item.invencivel()
             intangivel = False
             forma_astral = False
         elif item.tipo == 'pergaminho':
             pontos_perg += 1
-            intangivel = item.atravesar_parede(intangivel)
+            intangivel = item.atravesar_parede()
             imortal = False
             forma_astral = False
         elif item.tipo == 'cristal':
             pontos_cristal += 1
-            forma_astral = item.e_veloz(forma_astral)
+            forma_astral = item.e_veloz()
             imortal = False
             intangivel = False
         lista_itens.remove(item)
