@@ -279,12 +279,25 @@ class Lava:
 
 
 class Porta:
-    def __init__(self):
+    def __init__(self, arquivo_sprite="portao_64x32.png"):
         self.retangulo = pygame.Rect(posicao_porta)
         self.precisa_todos = precisa_todos_coletaveis
+        self.sprite = self._carregar_sprite(arquivo_sprite)
 
+    def _carregar_sprite(self, arquivo_sprite):
+        caminho = os.path.join("assets", arquivo_sprite)
+        if not os.path.exists(caminho):
+            return None
+        imagem = pygame.image.load(caminho).convert_alpha()
+        return pygame.transform.scale(
+            imagem, (self.retangulo.width, self.retangulo.height)
+        )
+    
     def desenhar(self, tela):
-        pygame.draw.rect(tela, cor_porta, self.retangulo)
+        if self.sprite is not None:
+            tela.blit(self.sprite, self.retangulo)
+        else:
+            pygame.draw.rect(tela, cor_porta, self.retangulo)
 
     def chegou(self, retangulo_jogador, coletaveis_restantes):
         if retangulo_jogador.colliderect(self.retangulo) == False:
