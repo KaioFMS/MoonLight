@@ -10,10 +10,10 @@ CORES = {
 }
 
 SPRITES = {
-    'fragmento': 'assets/cristal_azul.png',
-    'pergaminho': 'assets/pergaminho.png',
-    'cristal': 'assets/cristal_roxo.png',
-    'cajado': 'assets/cajado.png',
+    'fragmento': 'assets/cristal_32.png',
+    'pergaminho': 'assets/pergaminho_32.png',
+    'cristal': 'assets/fragmento_32.png',
+    'cajado': 'assets/cajado_48.png',
 }
 
 DURACAO_CRISTAL = 180
