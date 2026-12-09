@@ -229,5 +229,6 @@ while True:
     if ganhou:
         texto = fonte_aviso.render("Você escapou! Aperte R", True, (255, 255, 255))
         tela.blit(texto, (190, 300))
+        pygame.mixer.music.stop()
 
     pygame.display.update()
