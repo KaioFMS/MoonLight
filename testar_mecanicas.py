@@ -90,6 +90,18 @@ def desenhar_efeitos(tela, alvor, fonte_efeito):
 
 
 pygame.init()
+pygame.mixer.init()
+
+
+pygame.mixer.music.load("assets/soundtrack.mp3")
+pygame.mixer.music.set_volume(0.1)   # de 0.0 a 1.0
+pygame.mixer.music.play(-1)          # -1 = loop infinito
+
+som_coletar = pygame.mixer.Sound("assets/coletou.mp3")
+som_coletar.set_volume(0.7)
+
+som_portais = pygame.mixer.Sound("assets/paredes_trocadas.mp3")
+som_portais.set_volume(0.7)
 
 tela = pygame.display.set_mode((mecanicas.comprimento, mecanicas.largura))
 pygame.display.set_caption("Teste integrado — Alvor")
@@ -112,7 +124,7 @@ quantidade_frag, quantidade_perg, quantidade_cristal = contar_tipos(lista_coleta
 
 perdeu = False
 ganhou = False
-
+colidiu = False
 # [REMOVIDO] Todas as variáveis soltas antigas (x, y, total_coletados, pontos_frag, pontos_perg,
 # pontos_cristal, imortal, intangivel, forma_astral, pos_cajado_inicial, tem_cajado)
 
@@ -125,13 +137,12 @@ while True:
             exit()
 
         if event.type == KEYDOWN:
-            # [ALTERADO] E ou ESPAÇO agora checa alvor.pode_trocar_modo(), usa alvor.hitbox
-            # e ativa o cooldown (iniciar_recarga_modo) somente se a troca realmente acontecer
             if (event.key == K_e or event.key == K_SPACE) and alvor.pode_trocar_modo() and not perdeu and not ganhou:
                 antes = paredes.eclipse
                 paredes.trocar_fase(alvor.hitbox)
                 if paredes.eclipse != antes:
                     alvor.iniciar_recarga_modo()
+                som_portais.play()
 
             # [ALTERADO] R agora chama alvor.resetar() em vez de zerar cada variável na mão
             if event.key == K_r:
@@ -143,6 +154,7 @@ while True:
                 posicoes_coletaveis = gerar_posicoes_coletaveis(12)
                 lista_coletaveis = coletaveis.criar_coletaveis(posicoes_coletaveis, [])
                 quantidade_frag, quantidade_perg, quantidade_cristal = contar_tipos(lista_coletaveis)
+                pygame.mixer.music.play(-1)
 
     if not perdeu and not ganhou:
         # [ALTERADO] Substitui movimentacao(x, y, ...) pelo update() do Player
@@ -151,7 +163,10 @@ while True:
 
         # [ALTERADO] Movido para antes do desenho e simplificado de 10 para 3 argumentos
         for item in lista_coletaveis[:]:
-            lista_coletaveis = coletaveis.colisao_coletaveis(item, lista_coletaveis, alvor)
+            lista_coletaveis, colidiu = coletaveis.colisao_coletaveis(item, lista_coletaveis, alvor, colidiu)
+            if colidiu:
+                som_coletar.play()
+                colidiu = False
 
         # [ALTERADO] Soma os contadores guardados dentro do próprio alvor
         total_coletados = alvor.fragmentos + alvor.pergaminhos + alvor.cristais
@@ -171,14 +186,15 @@ while True:
 
     # Desenho do cenário e personagens
     for item in lista_coletaveis:
-        item.desenhar(tela)
+        if getattr(item, "image", None) is not None and getattr(item, "rect", None) is not None:
+            tela.blit(item.image, item.rect)
 
     lava.desenhar(tela)
     paredes.desenhar(tela)
     porta.desenhar(tela)
-    alvor.desenhar(tela)  # [ALTERADO] Desenha os sprites do Alvor no lugar do quadrado branco
+    alvor.desenhar(tela)  # [Desenha os sprites do Alvor no lugar do quadrado branco
 
-    # [ALTERADO] HUD superior agora lê alvor.tem_cajado e avisa quando o cooldown está ativo
+
     if not alvor.tem_cajado:
         texto_modo = "Pegue o Cajado!"
         cor_modo = (255, 215, 0)
@@ -193,7 +209,7 @@ while True:
         cor_modo = (255, 255, 255)
     tela.blit(fonte.render(texto_modo, True, cor_modo), (10, 6))
 
-    # [ALTERADO] Placar lê os contadores diretamente do objeto alvor
+    # Placar lê os contadores diretamente do objeto alvor
     texto_placar = (
         f"Frag: {alvor.fragmentos}/{quantidade_frag}  "
         f"Perg: {alvor.pergaminhos}/{quantidade_perg}  "
@@ -201,13 +217,14 @@ while True:
     )
     tela.blit(fonte.render(texto_placar, True, (255, 255, 255)), (365, 6))
 
-    # [ADICIONADO] Mostra na tela os efeitos ativos e quanto tempo falta
+    #  Mostra na tela os efeitos ativos e quanto tempo falta
     desenhar_efeitos(tela, alvor, fonte_efeito)
 
     if perdeu:
-        # [ALTERADO] Mensagem ajustada porque agora o jogador morre na lava ou nas barreiras mágicas
+        #  Mensagem ajustada porque agora o jogador morre na lava ou nas barreiras mágicas
         texto = fonte_aviso.render("Você morreu! Aperte R", True, (255, 255, 255))
         tela.blit(texto, (195, 300))
+        pygame.mixer.music.stop()
 
     if ganhou:
         texto = fonte_aviso.render("Você escapou! Aperte R", True, (255, 255, 255))
