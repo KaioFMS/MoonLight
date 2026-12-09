@@ -10,15 +10,15 @@ VIDAS_MAX = 1
 
 # 9 sprites (32x32 com fundo transparente); o lado esquerdo é espelhado do direito
 ARQUIVOS_SPRITES = {
-    "sem_cajado_baixo": "alvor_frente.png",
-    "sem_cajado_cima": "alvor_costas.png",
-    "sem_cajado_direita": "alvor_lado.png",
-    "com_cajado_baixo": "alvor_cajado_frente.png",
-    "com_cajado_cima": "alvor_cajado_costas.png",
-    "com_cajado_direita": "alvor_cajado_lado.png",
-    "dourado_baixo": "alvor_dourado_frente.png",
-    "dourado_cima": "alvor_dourado_costas.png",
-    "dourado_direita": "alvor_dourado_lado.png",
+    "sem_cajado_baixo": "sprites_jogador/alvor_frente.png",
+    "sem_cajado_cima": "sprites_jogador/alvor_costas.png",
+    "sem_cajado_direita": "sprites_jogador/alvor_lado.png",
+    "com_cajado_baixo": "sprites_jogador/alvor_cajado_frente.png",
+    "com_cajado_cima": "sprites_jogador/alvor_cajado_costas.png",
+    "com_cajado_direita": "sprites_jogador/alvor_cajado_lado.png",
+    "dourado_baixo": "sprites_jogador/alvor_dourado_frente.png",
+    "dourado_cima": "sprites_jogador/alvor_dourado_costas.png",
+    "dourado_direita": "sprites_jogador/alvor_dourado_lado.png",
 }
 
 # Durações em frames (60 frames = 1 segundo)
