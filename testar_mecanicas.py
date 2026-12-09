@@ -5,66 +5,45 @@ import random
 
 import mecanicas
 import coletaveis
+from player import Player 
 
 # =====================================================================
 #  JOGO PRINCIPAL INTEGRADO (Tela 640x640)
 #
-#  Controles: W A S D mexem, E troca Luar/Eclipse, R reinicia
+#  Controles: W A S D / Setas mexem, E / ESPAÇO troca Luar/Eclipse, R reinicia
 # =====================================================================
 
-tamanho_jogador = 22
-velocidade_jogador = 4
+# [REMOVIDO] tamanho_jogador = 22 e velocidade_jogador = 4 (agora ficam dentro do player.py)
 
-# Posição inicial do jogador na entrada do mapa
-x_inicial = 9 * mecanicas.tamanho_tile + 21
-y_inicial = 18 * mecanicas.tamanho_tile + 5
+# [ALTERADO] Antes usava canto superior esquerdo (x_inicial, y_inicial);
+# agora guarda o centro (x, y) da hitbox 22x22 na entrada do mapa
+pos_inicial = (9 * mecanicas.tamanho_tile + 32, 18 * mecanicas.tamanho_tile + 16)
 
-vida = 3
-forma_astral = False
 
-# função que sorteia posições livres do mapa para os coletáveis
+# Função original mantida: sorteia posições livres do mapa para os coletáveis
 def gerar_posicoes_coletaveis(quantidade):
     caminhos = mecanicas.obter_caminhos_livres(mecanicas.MAPA, mecanicas.tamanho_tile)
     return random.sample(caminhos, quantidade)
 
 
-# função que move o jogador e impede ele de atravessar a parede
-def movimentacao(x, y, paredes):
-    teclas = pygame.key.get_pressed()
-
-    novo_x = x
-    novo_y = y
-
-    if teclas[K_w]:
-        novo_y = novo_y - velocidade_jogador
-
-    if teclas[K_a]:
-        novo_x = novo_x - velocidade_jogador
-
-    if teclas[K_s]:
-        novo_y = novo_y + velocidade_jogador
-
-    if teclas[K_d]:
-        novo_x = novo_x + velocidade_jogador
-
-    # Impede o jogador de sair por baixo da tela
-    if novo_y > mecanicas.largura - tamanho_jogador:
-        novo_y = mecanicas.largura - tamanho_jogador
-
-    # Testa o movimento na horizontal primeiro
-    jogador_teste = pygame.Rect(novo_x, y, tamanho_jogador, tamanho_jogador)
-    if jogador_teste.collidelist(paredes) != -1:
-        novo_x = x
-
-    # Depois na vertical (assim o jogador desliza na parede)
-    jogador_teste = pygame.Rect(novo_x, novo_y, tamanho_jogador, tamanho_jogador)
-    if jogador_teste.collidelist(paredes) != -1:
-        novo_y = y
-
-    return novo_x, novo_y
+# [REMOVIDO] A função movimentacao(x, y, paredes) foi apagada,
+# porque o movimento e a colisão agora são feitos por alvor.update()
 
 
-# função que conta quantos coletáveis de cada tipo existem no mapa
+# [ADICIONADO] Separa paredes fixas das barreiras roxas/azuis ativas sem mexer no mecanicas.py
+def separar_paredes(gerenciador):
+    paredes_fixas = []
+    barreiras_magicas = []
+    for parede in gerenciador.paredes:
+        if parede.ativa(gerenciador.eclipse):
+            if isinstance(parede, (mecanicas.ParedeRoxa, mecanicas.ParedeAzul)):
+                barreiras_magicas.append(parede.retangulo)
+            else:
+                paredes_fixas.append(parede.retangulo)
+    return paredes_fixas, barreiras_magicas
+
+
+# Função original mantida: conta quantos coletáveis de cada tipo existem no mapa
 def contar_tipos(lista_coletaveis):
     frag = 0
     perg = 0
@@ -79,123 +58,156 @@ def contar_tipos(lista_coletaveis):
     return frag, perg, cristal
 
 
+# [ADICIONADO] Desenha no canto inferior esquerdo os efeitos ativos e a barra de duração
+def desenhar_efeitos(tela, alvor, fonte_efeito):
+    efeitos = []
+
+    if alvor.cristal_ativo:
+        segundos = alvor.tempo_cristal / 60
+        proporcao = alvor.tempo_cristal / coletaveis.DURACAO_CRISTAL
+        efeitos.append((f"Cristal: Velocidade ({segundos:.1f}s)", (60, 120, 255), proporcao))
+
+    if alvor.pergaminho_ativo:
+        segundos = alvor.tempo_pergaminho / 60
+        proporcao = alvor.tempo_pergaminho / coletaveis.DURACAO_PERGAMINHO
+        efeitos.append((f"Pergaminho: Atravessa ({segundos:.1f}s)", (50, 200, 80), proporcao))
+
+    if alvor.tem_escudo:
+        efeitos.append(("Fragmento: Escudo ativo", (255, 210, 60), 1.0))
+
+    y = mecanicas.largura - 30
+    largura_caixa = 250
+    altura_caixa = 24
+
+    for texto, cor, proporcao in efeitos:
+        pygame.draw.rect(tela, (20, 20, 35), (10, y, largura_caixa, altura_caixa))
+        largura_barra = int(largura_caixa * proporcao)
+        pygame.draw.rect(tela, cor, (10, y + altura_caixa - 4, largura_barra, 4))
+
+        img_texto = fonte_efeito.render(texto, True, cor)
+        tela.blit(img_texto, (16, y + 2))
+        y -= 28
+
+
 pygame.init()
 
 tela = pygame.display.set_mode((mecanicas.comprimento, mecanicas.largura))
-pygame.display.set_caption("Teste das mecânicas")
+pygame.display.set_caption("Teste integrado — Alvor")
 relogio = pygame.time.Clock()
 fonte = pygame.font.SysFont("arial", 18)
 fonte_aviso = pygame.font.SysFont("arial", 28)
+fonte_efeito = pygame.font.SysFont("arial", 15, bold=True)  # [ADICIONADO] Fonte das etiquetas de efeito
 
 # Cria os objetos das mecânicas
 paredes = mecanicas.GerenciadorDeParedes()
 lava = mecanicas.Lava()
 porta = mecanicas.Porta()
 
-posicoes_coletaveis = gerar_posicoes_coletaveis(12)
-lista_coletaveis = []
-lista_coletaveis = coletaveis.criar_coletaveis(posicoes_coletaveis, lista_coletaveis)
+# [ADICIONADO] Cria o objeto Alvor (substitui x, y, pontos_*, imortal, intangivel, forma_astral e tem_cajado)
+alvor = Player(pos_inicial, mecanicas.comprimento, mecanicas.largura)
 
+posicoes_coletaveis = gerar_posicoes_coletaveis(12)
+lista_coletaveis = coletaveis.criar_coletaveis(posicoes_coletaveis, [])  # [ALTERADO] Passa [] direto
 quantidade_frag, quantidade_perg, quantidade_cristal = contar_tipos(lista_coletaveis)
 
-x = x_inicial
-y = y_inicial
-total_coletados = 0
 perdeu = False
 ganhou = False
 
-pontos_frag = 0
-pontos_perg = 0
-pontos_cristal = 0
-
-pontos_frag = 0
-pontos_perg = 0
-pontos_cristal = 0
-
-imortal = False
-intangivel = False
-forma_astral = False
+# [REMOVIDO] Todas as variáveis soltas antigas (x, y, total_coletados, pontos_frag, pontos_perg,
+# pontos_cristal, imortal, intangivel, forma_astral, pos_cajado_inicial, tem_cajado)
 
 while True:
     relogio.tick(60)
-
     tela.fill((10, 10, 25))
-    mecanicas.desenhar_chao(tela, mecanicas.MAPA, mecanicas.tamanho_tile)
 
     for event in pygame.event.get():
         if event.type == QUIT:
             exit()
 
         if event.type == KEYDOWN:
-            # E: troca de fase
-            if event.key == K_e and perdeu == False and ganhou == False:
-                paredes.trocar_fase(pygame.Rect(x, y, tamanho_jogador, tamanho_jogador))
+            # [ALTERADO] E ou ESPAÇO agora checa alvor.pode_trocar_modo(), usa alvor.hitbox
+            # e ativa o cooldown (iniciar_recarga_modo) somente se a troca realmente acontecer
+            if (event.key == K_e or event.key == K_SPACE) and alvor.pode_trocar_modo() and not perdeu and not ganhou:
+                antes = paredes.eclipse
+                paredes.trocar_fase(alvor.hitbox)
+                if paredes.eclipse != antes:
+                    alvor.iniciar_recarga_modo()
 
-            # R: reinicia
+            # [ALTERADO] R agora chama alvor.resetar() em vez de zerar cada variável na mão
             if event.key == K_r:
-                x = x_inicial
-                y = y_inicial
-                total_coletados = 0
                 perdeu = False
                 ganhou = False
                 paredes.reiniciar()
                 lava.reiniciar()
+                alvor.resetar()
                 posicoes_coletaveis = gerar_posicoes_coletaveis(12)
-                lista_coletaveis = []
-                lista_coletaveis = coletaveis.criar_coletaveis(posicoes_coletaveis, lista_coletaveis)
-                pontos_frag = 0
-                pontos_perg = 0
-                pontos_cristal = 0
+                lista_coletaveis = coletaveis.criar_coletaveis(posicoes_coletaveis, [])
                 quantidade_frag, quantidade_perg, quantidade_cristal = contar_tipos(lista_coletaveis)
 
-    if perdeu == False and ganhou == False:
-        x, y = movimentacao(x, y, paredes.paredes_bloqueando())
-        if y <= 0:
-            y = 0
+    if not perdeu and not ganhou:
+        # [ALTERADO] Substitui movimentacao(x, y, ...) pelo update() do Player
+        paredes_fixas, barreiras_magicas = separar_paredes(paredes)
+        alvor.update(paredes_fixas, barreiras_magicas)
 
+        # [ALTERADO] Movido para antes do desenho e simplificado de 10 para 3 argumentos
+        for item in lista_coletaveis[:]:
+            lista_coletaveis = coletaveis.colisao_coletaveis(item, lista_coletaveis, alvor)
+
+        # [ALTERADO] Soma os contadores guardados dentro do próprio alvor
+        total_coletados = alvor.fragmentos + alvor.pergaminhos + alvor.cristais
         lava.atualizar(total_coletados)
 
-    
+        # [ALTERADO] Usa alvor.hitbox na lava e chama alvor.morrer() (hit kill)
+        if lava.tocou(alvor.hitbox):
+            alvor.morrer()
+
+        # [ADICIONADO] Verifica se o Alvor morreu (seja pela lava ou por barreira roxa/azul sem escudo)
+        if not alvor.vivo:
+            perdeu = True
+
+        # [ALTERADO] Usa alvor.hitbox em vez de retangulo_jogador
+        if porta.chegou(alvor.hitbox, len(lista_coletaveis)):
+            ganhou = True
+
+    # Desenho do cenário e personagens
     for item in lista_coletaveis:
         item.desenhar(tela)
 
     lava.desenhar(tela)
     paredes.desenhar(tela)
     porta.desenhar(tela)
-    retangulo_jogador = pygame.draw.rect(tela, (255, 255, 255), (x, y, tamanho_jogador, tamanho_jogador))
+    alvor.desenhar(tela)  # [ALTERADO] Desenha os sprites do Alvor no lugar do quadrado branco
 
-    for i in lista_coletaveis[:]:
-        lista_coletaveis, retangulo_jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral = coletaveis.colisao_coletaveis(
-            i, lista_coletaveis, retangulo_jogador, pontos_frag, pontos_perg, pontos_cristal, imortal, intangivel, forma_astral)
-
-    total_coletados = pontos_frag + pontos_perg + pontos_cristal
-
-    if perdeu == False and ganhou == False:
-        if lava.tocou(retangulo_jogador):
-            perdeu = True
-
-        # len(lista_coletaveis) = quantos ainda faltam no mapa
-        if porta.chegou(retangulo_jogador, len(lista_coletaveis)):
-            ganhou = True
-
-    # Textos na tela (na barra superior)
-    if paredes.eclipse:
-        texto = fonte.render("ECLIPSE (E para trocar)", True, (255, 255, 255))
+    # [ALTERADO] HUD superior agora lê alvor.tem_cajado e avisa quando o cooldown está ativo
+    if not alvor.tem_cajado:
+        texto_modo = "Pegue o Cajado!"
+        cor_modo = (255, 215, 0)
+    elif alvor.tempo_recarga_modo > 0:
+        texto_modo = "Recarregando..."
+        cor_modo = (200, 200, 120)
+    elif paredes.eclipse:
+        texto_modo = "ECLIPSE (E para trocar)"
+        cor_modo = (255, 255, 255)
     else:
-        texto = fonte.render("LUAR (E para trocar)", True, (255, 255, 255))
-    tela.blit(texto, (10, 6))
+        texto_modo = "LUAR (E para trocar)"
+        cor_modo = (255, 255, 255)
+    tela.blit(fonte.render(texto_modo, True, cor_modo), (10, 6))
 
+    # [ALTERADO] Placar lê os contadores diretamente do objeto alvor
     texto_placar = (
-        "Frag: " + str(pontos_frag) + "/" + str(quantidade_frag)
-        + "  Perg: " + str(pontos_perg) + "/" + str(quantidade_perg)
-        + "  Cris: " + str(pontos_cristal) + "/" + str(quantidade_cristal)
+        f"Frag: {alvor.fragmentos}/{quantidade_frag}  "
+        f"Perg: {alvor.pergaminhos}/{quantidade_perg}  "
+        f"Cris: {alvor.cristais}/{quantidade_cristal}"
     )
-    texto = fonte.render(texto_placar, True, (255, 255, 255))
-    tela.blit(texto, (365, 6))
+    tela.blit(fonte.render(texto_placar, True, (255, 255, 255)), (365, 6))
+
+    # [ADICIONADO] Mostra na tela os efeitos ativos e quanto tempo falta
+    desenhar_efeitos(tela, alvor, fonte_efeito)
 
     if perdeu:
-        texto = fonte_aviso.render("A lava pegou você! Aperte R", True, (255, 255, 255))
-        tela.blit(texto, (165, 300))
+        # [ALTERADO] Mensagem ajustada porque agora o jogador morre na lava ou nas barreiras mágicas
+        texto = fonte_aviso.render("Você morreu! Aperte R", True, (255, 255, 255))
+        tela.blit(texto, (195, 300))
 
     if ganhou:
         texto = fonte_aviso.render("Você escapou! Aperte R", True, (255, 255, 255))
