@@ -173,7 +173,7 @@ class Parede:
 
 class ParedeRoxa(Parede):
     cor = cor_parede_roxa
-    arquivo_textura = None
+    arquivo_textura = "parede_roxa_sem_fundo_branco.png"
 
     def ativa(self, eclipse):
         return not eclipse
@@ -181,7 +181,7 @@ class ParedeRoxa(Parede):
 
 class ParedeAzul(Parede):
     cor = cor_parede_azul
-    arquivo_textura = None
+    arquivo_textura = "parede_azul_sem_fundo_branco.png"
 
     def ativa(self, eclipse):
         return eclipse
