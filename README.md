@@ -81,3 +81,21 @@ O projeto foi estruturado seguindo uma **arquitetura modular orientada a objetos
 | **Estruturas de Repetição e Condicionais** | Loop principal `while True`, loops `for` para eventos, renderização e varredura de colisões, e condicionais `if/elif/else` nas regras de estado do jogo. |
 | **Modularização** | Divisão do sistema em módulos independentes importados pelo arquivo principal (`import mecanicas`, `import coletaveis`, `from player import Player`). |
 | **Lógica de Tempo por Frames e Matemática Básica** | Temporizadores baseados em 60 FPS (sem travar o loop com `time.sleep`), normalização de movimento diagonal (`* 0.707`), regra de três para as barras de duração no HUD e operadores `//` e `%` para o efeito de piscar na invulnerabilidade. |
+
+## ⚠️ Desafios, Erros e Lições Aprendidas
+
+### Qual foi o maior erro cometido durante o projeto? Como vocês lidaram com ele?
+O principal erro do grupo foi começar a programar sem um planejamento inicial bem definido de como o jogo seria, o que dificultou chegar a um consenso geral sobre as regras e o rumo do projeto. Somado a isso, faltou comunicação e organização no uso do GitHub: o repositório acabou ficando bagunçado e cada parte do código foi desenvolvida de forma isolada, gerando incompatibilidades na hora de conectar os arquivos de personagem, coletáveis e mecânicas.
+
+Para resolver o problema, pausamos o desenvolvimento para conversar, alinhar as ideias e estruturar melhor o planejamento. A partir desse consenso, reorganizamos a estrutura de pastas e arquivos no GitHub e padronizamos como os módulos se comunicam entre si, eliminando a bagunça e destravando a integração final.
+
+### Qual foi o maior desafio enfrentado durante o projeto? Como vocês lidaram com ele?
+No começo, o maior desafio foi não ter clareza de como o jogo realmente funcionaria na prática — ou seja, sair de ideias soltas e transformar tudo em mecânicas concretas que conversassem entre si (mapa, paredes alternáveis, lava e coletáveis com temporizador). Ao mesmo tempo, foi preciso aprender na prática a usar a biblioteca Pygame, aplicar Programação Orientada a Objetos (POO)e saber utilizar o GitHub durante o próprio desenvolvimento.
+
+Lidamos com esses desafios por meio de estudo, prática  e colaboração entre nós. Fomos construindo e testando cada parte separadamente até dominar as ferramentas e conseguir unir todos os módulos em um jogo funcional.
+
+### Quais as lições aprendidas durante o projeto?
+* **Planejar e alinhar o consenso antes de codar:** definir previamente como o jogo vai funcionar e dividir bem a estrutura evita retrabalho e decisões conflitantes no meio do caminho.
+* **Comunicação e organização no GitHub:** manter o repositório limpo e alinhar como cada código vai se conectar ao outro é fundamental para trabalhar em equipe.
+* **Aprender na prática com Pygame e POO:** enfrentar os problemas do projeto consolidou o uso de classes, herança, polimorfismo e lógica de jogos muito além da teoria.
+* **Testar e integrar aos poucos:** validar cada mecânica separadamente facilita encontrar erros cedo e deixa a montagem final do jogo mais tranquila.
