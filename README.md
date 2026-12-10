@@ -4,11 +4,11 @@
 
 ## 👥 Equipe
 
-*Artur Svedese - aflas2​
-*Heitor Holanda - hhl ​
-*Julio Cesar- jcbr2 ​
-*Kaio Silva - kmfs​
-*Matheus Clemente - mcvap ​
+* **Artur Svedese** - aflas2​
+* **Heitor Holanda** - hhl ​
+* **Julio Cesar**- jcbr2 ​
+* **Kaio Silva** - kmfs​
+* **Matheus Clemente** - mcvap ​
 
 ---
 
