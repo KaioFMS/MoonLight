@@ -55,7 +55,7 @@ O projeto foi estruturado seguindo uma **arquitetura modular orientada a objetos
 
  **GitHub**: utilizados para versionamento de código, organização de arquivos e colaboração entre os membros da equipe.
 
-**VS Code** (ajustar se usaram outra IDE): ambiente de desenvolvimento utilizado para escrita, execução e depuração dos módulos.
+**VS Code**: ambiente de desenvolvimento utilizado para escrita, execução e depuração dos módulos.
 
 **Gemini e Chat GPT**: ferramenta de apoio para depuração de erros, revisão de código e criação dos sprites em pixel art.
 
