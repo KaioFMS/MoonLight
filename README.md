@@ -24,7 +24,6 @@ O projeto foi estruturado seguindo uma **arquitetura modular orientada a objetos
 ├── 📄 player.py           # Classe Player (Alvor): movimento, colisão, sprites, escudo e timers
 ├── 📄 mecanicas.py        # Mapa 20x20, paredes fixas/mágicas (Luar/Eclipse), lava e porta de saída
 ├── 📄 coletaveis.py       # Classes dos coletáveis, sorteio de posições e aplicação dos efeitos
-├── 📄 gerar_sprites.py    # Script auxiliar para geração procedural dos sprites em pixel art
 └── 📄 README.md           # Documentação e relatório do projeto
 ```
 
