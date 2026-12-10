@@ -1,6 +1,6 @@
 # ⚔️ MoonLight 🌔
 
-> Jogo 2D de labirinto desenvolvido em Python com Pygame para a disciplina de [Nome da Disciplina] — [Período/Ano].
+> Jogo 2D de labirinto desenvolvido em Python com Pygame para a disciplina de Introdução a Programação — 2026.2
 
 ## 👥 Equipe
 
