@@ -16,7 +16,7 @@ Matheus Clemente - mcvap ​
 
 O projeto foi estruturado seguindo uma **arquitetura modular orientada a objetos (POO)**, separando responsabilidades em arquivos distintos para facilitar o desenvolvimento paralelo pela equipe e a manutenção do código.
 
-
+```text
 📁 repositorio/
 ├── 📁 assets/             # Recursos visuais complementares e capturas do projeto
 ├── 📁 sprites_jogador/    # Sprites em pixel art do personagem Alvor (9 poses em PNG)
@@ -26,7 +26,7 @@ O projeto foi estruturado seguindo uma **arquitetura modular orientada a objetos
 ├── 📄 coletaveis.py       # Classes dos coletáveis, sorteio de posições e aplicação dos efeitos
 ├── 📄 gerar_sprites.py    # Script auxiliar para geração procedural dos sprites em pixel art
 └── 📄 README.md           # Documentação e relatório do projeto
-
+```
 
 **main.py**: centraliza o loop principal a 60 FPS, captura os eventos do teclado, integra os módulos de jogador, mecânicas e coletáveis, e renderiza o HUD (modo atual, placar e barras de tempo dos efeitos) e as telas de vitória/derrota.
 **player.py**: implementa a classe Player, responsável pela movimentação nos eixos X e Y, colisão com paredes, carregamento e espelhamento de sprites, gerenciamento do escudo dourado, cooldown do Cajado Lunar e contagem regressiva dos temporizadores.
