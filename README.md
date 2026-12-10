@@ -1,1 +1,75 @@
 # ⚔️ MoonLight 🌔
+
+> Jogo 2D de labirinto desenvolvido em Python com Pygame para a disciplina de [Nome da Disciplina] — [Período/Ano].
+
+## 👥 Equipe
+
+Artur Svedese - aflas2​
+Heitor Holanda - hhl ​
+Julio Cesar- jcbr2 ​
+Kaio Silva - kmfs​
+Matheus Clemente - mcvap ​
+
+---
+
+## 🏗️ Arquitetura do Projeto
+
+O projeto foi estruturado seguindo uma **arquitetura modular orientada a objetos (POO)**, separando responsabilidades em arquivos distintos para facilitar o desenvolvimento paralelo pela equipe e a manutenção do código.
+
+
+📁 repositorio/
+├── 📁 assets/             # Recursos visuais complementares e capturas do projeto
+├── 📁 sprites_jogador/    # Sprites em pixel art do personagem Alvor (9 poses em PNG)
+├── 📄 main.py             # Arquivo principal (loop 60 FPS, eventos, integração, HUD e telas finais)
+├── 📄 player.py           # Classe Player (Alvor): movimento, colisão, sprites, escudo e timers
+├── 📄 mecanicas.py        # Mapa 20x20, paredes fixas/mágicas (Luar/Eclipse), lava e porta de saída
+├── 📄 coletaveis.py       # Classes dos coletáveis, sorteio de posições e aplicação dos efeitos
+├── 📄 gerar_sprites.py    # Script auxiliar para geração procedural dos sprites em pixel art
+└── 📄 README.md           # Documentação e relatório do projeto
+
+
+**main.py**: centraliza o loop principal a 60 FPS, captura os eventos do teclado, integra os módulos de jogador, mecânicas e coletáveis, e renderiza o HUD (modo atual, placar e barras de tempo dos efeitos) e as telas de vitória/derrota.
+**player.py**: implementa a classe Player, responsável pela movimentação nos eixos X e Y, colisão com paredes, carregamento e espelhamento de sprites, gerenciamento do escudo dourado, cooldown do Cajado Lunar e contagem regressiva dos temporizadores.
+**mecanicas.py**: define a matriz do labirinto (640x640 em blocos de 32x32), o GerenciadorDeParedes que alterna entre os modos Luar (paredes roxas) e Eclipse (paredes azuis), o avanço da Lava e a condição de vitória na Porta.
+**coletaveis.py**: define a classe base Coletavel e as subclasses Cajado, Fragmento, Pergaminho e Cristal, além do posicionamento aleatório nos caminhos livres e da detecção de coleta.
+
+## 🖼️ Capturas de Tela
+
+
+
+
+## 🛠️ Ferramentas e Bibliotecas Utilizadas
+
+**Python**: linguagem adotada na disciplina, oferecendo sintaxe clara e suporte nativo à programação orientada a objetos.
+
+**Pygame**: biblioteca escolhida para o desenvolvimento de jogos 2D, responsável pela janela gráfica (640x640), controle de taxa de quadros (Clock a 60 FPS), leitura de teclado, colisões (Rect e Sprite) e renderização de imagens e HUD.
+
+**Módulos nativos (random e sys)**: utilizados para sortear as posições livres dos coletáveis a cada partida (random.sample / choice) e encerrar a aplicação com segurança (sys.exit).
+
+ **GitHub**: utilizados para versionamento de código, organização de arquivos e colaboração entre os membros da equipe.
+
+**VS Code** (ajustar se usaram outra IDE): ambiente de desenvolvimento utilizado para escrita, execução e depuração dos módulos.
+
+**Gemini e Chat GPT**: ferramenta de apoio para depuração de erros, revisão de código e criação dos sprites em pixel art.
+
+## 🤝 Divisão de Trabalho
+
+* **Artur Svedese:** Desenvolvimento das mecânicas centrais do jogo (`mecanicas.py`), incluindo o gerenciamento da alternância entre os modos **Luar** e **Eclipse** (ativação e desativação das paredes roxas e azuis com checagem de segurança), a implementação da **Lava** crescente acionada pela coleta de itens, a lógica da **Porta** de saída e a produção de sprites do jogo.
+* **Heitor Holanda:** Construção do mapa do labirinto em matriz (`20x20` blocos de `32x32`), definição das paredes fixas e dos caminhos livres, estruturação das colisões com o cenário e colaboração ativa no desenvolvimento e nos testes das mecânicas do jogo.
+* **Julio Cesar:** Construção conjunta do mapa do labirinto e do posicionamento das barreiras, implementação e validação do sistema de colisões com o cenário e colaboração direta no refinamento das mecânicas gerais do jogo.
+* **Kaio Silva:** Desenvolvimento do módulo de coletáveis (`coletaveis.py`), modelando a hierarquia de classes para o **Cajado**, **Fragmento**, **Pergaminho** e **Cristal**, suas funções de efeito e o sorteio de posições no mapa, além da implementação dos efeitos sonoros e colaboração nas mecânicas do jogo.
+* **Matheus Clemente:** Desenvolvimento do personagem **Alvor** (`player.py`), implementando movimentação com colisão por eixo, sistema de pontos de vida, escudo dourado, temporizadores de efeitos e recarga do cajado (baseados em 60 FPS), criação dos sprites do personagem (`gerar_sprites.py`), integração dos efeitos dos coletáveis e colaboração nas mecânicas e no loop principal.
+
+
+## 📚 Conceitos da Disciplina Aplicados
+
+| Conceito | Onde foi utilizado no projeto |
+| :--- | :--- |
+| **Programação Orientada a Objetos (Classes e Objetos)** | Modelagem das entidades principais: `Player` (`player.py`), `GerenciadorDeParedes`, `Lava`, `Porta` (`mecanicas.py`) e `Coletavel` (`coletaveis.py`). |
+| **Herança** | `Player` e `Coletavel` herdam de `pygame.sprite.Sprite`; `ParedeRoxa` e `ParedeAzul` herdam de `Parede`; `Fragmento`, `Pergaminho`, `Cristal` e `Cajado` herdam de `Coletavel`. |
+| **Polimorfismo** | Método `aplicar_efeito(jogador)` sobrescrito em cada subclasse de `Coletavel` (eliminando blocos `if/elif` na colisão) e método `ativa(eclipse)` sobrescrito em `ParedeRoxa` e `ParedeAzul`. |
+| **Matrizes (Listas Bidimensionais)** | Representação do labirinto em `MAPA` (`20x20`) em `mecanicas.py` e matrizes de pixels na geração de sprites. |
+| **Listas, Tuplas e Dicionários** | Listas de paredes e coletáveis ativos; tuplas para coordenadas `(x, y)` e cores RGB; dicionários para mapear cores (`CORES`) e caminhos de sprites (`ARQUIVOS_SPRITES`). |
+| **Estruturas de Repetição e Condicionais** | Loop principal `while True`, loops `for` para eventos, renderização e varredura de colisões, e condicionais `if/elif/else` nas regras de estado do jogo. |
+| **Modularização** | Divisão do sistema em módulos independentes importados pelo arquivo principal (`import mecanicas`, `import coletaveis`, `from player import Player`). |
+| **Lógica de Tempo por Frames e Matemática Básica** | Temporizadores baseados em 60 FPS (sem travar o loop com `time.sleep`), normalização de movimento diagonal (`* 0.707`), regra de três para as barras de duração no HUD e operadores `//` e `%` para o efeito de piscar na invulnerabilidade. |
