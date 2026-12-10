@@ -28,10 +28,10 @@ O projeto foi estruturado seguindo uma **arquitetura modular orientada a objetos
 └── 📄 README.md           # Documentação e relatório do projeto
 ```
 
-**main.py**: centraliza o loop principal a 60 FPS, captura os eventos do teclado, integra os módulos de jogador, mecânicas e coletáveis, e renderiza o HUD (modo atual, placar e barras de tempo dos efeitos) e as telas de vitória/derrota.
-**player.py**: implementa a classe Player, responsável pela movimentação nos eixos X e Y, colisão com paredes, carregamento e espelhamento de sprites, gerenciamento do escudo dourado, cooldown do Cajado Lunar e contagem regressiva dos temporizadores.
-**mecanicas.py**: define a matriz do labirinto (640x640 em blocos de 32x32), o GerenciadorDeParedes que alterna entre os modos Luar (paredes roxas) e Eclipse (paredes azuis), o avanço da Lava e a condição de vitória na Porta.
-**coletaveis.py**: define a classe base Coletavel e as subclasses Cajado, Fragmento, Pergaminho e Cristal, além do posicionamento aleatório nos caminhos livres e da detecção de coleta.
+* **main.py**: centraliza o loop principal a 60 FPS, captura os eventos do teclado, integra os módulos de jogador, mecânicas e coletáveis, e renderiza o HUD (modo atual, placar e barras de tempo dos efeitos) e as telas de vitória/derrota.
+* **player.py**: implementa a classe Player, responsável pela movimentação nos eixos X e Y, colisão com paredes, carregamento e espelhamento de sprites, gerenciamento do escudo dourado, cooldown do Cajado Lunar e contagem regressiva dos temporizadores.
+* **mecanicas.py**: define a matriz do labirinto (640x640 em blocos de 32x32), o GerenciadorDeParedes que alterna entre os modos Luar (paredes roxas) e Eclipse (paredes azuis), o avanço da Lava e a condição de vitória na Porta.
+* **coletaveis.py**: define a classe base Coletavel e as subclasses Cajado, Fragmento, Pergaminho e Cristal, além do posicionamento aleatório nos caminhos livres e da detecção de coleta.
 
 ## 🖼️ Capturas de Tela
 
