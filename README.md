@@ -89,7 +89,7 @@ O principal erro do grupo foi começar a programar sem um planejamento inicial b
 Para resolver o problema, pausamos o desenvolvimento para conversar, alinhar as ideias e estruturar melhor o planejamento. A partir desse consenso, reorganizamos a estrutura de pastas e arquivos no GitHub e padronizamos como os módulos se comunicam entre si, eliminando a bagunça e destravando a integração final.
 
 ### Qual foi o maior desafio enfrentado durante o projeto? Como vocês lidaram com ele?
-No começo, o maior desafio foi não ter clareza de como o jogo realmente funcionaria na prática — ou seja, sair de ideias soltas e transformar tudo em mecânicas concretas que conversassem entre si (mapa, paredes alternáveis, lava e coletáveis com temporizador). Ao mesmo tempo, foi preciso aprender na prática a usar a biblioteca Pygame, aplicar Programação Orientada a Objetos (POO)e saber utilizar o GitHub durante o próprio desenvolvimento.
+No começo, o maior desafio foi não ter clareza de como o jogo realmente funcionaria na prática — ou seja, sair de ideias soltas e transformar tudo em mecânicas concretas que conversassem entre si (mapa, paredes alternáveis, lava e coletáveis com temporizador). Ao mesmo tempo, foi preciso aprender na prática a usar a biblioteca Pygame, aplicar Programação Orientada a Objetos (POO) e saber utilizar o GitHub durante o próprio desenvolvimento.
 
 Lidamos com esses desafios por meio de estudo, prática  e colaboração entre nós. Fomos construindo e testando cada parte separadamente até dominar as ferramentas e conseguir unir todos os módulos em um jogo funcional.
 
