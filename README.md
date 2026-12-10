@@ -10,6 +10,36 @@
 * **Kaio Silva** - kmfs​
 * **Matheus Clemente** - mcvap ​
 
+## 🎮 Visão Geral
+
+A cada 500 anos, um alinhamento lunar perfeito projeta um feixe de luz sobre um grimório ancestral oculto nas ruínas sob o vilarejo de Lumiar, renovando a magia que garante a fertilidade das terras e a prosperidade de todo o Reino. No dia exato desse fenômeno, o jovem fazendeiro Alvor descobre uma passagem secreta sob sua casa e encontra o diário de seus antepassados, revelando que é o último herdeiro dos Escribas da Lua, os antigos guardiões do santuário.
+Sem armas ou treinamento de combate, Alvor adentra as ruínas equipado com o Cajado Lunar encontrado na entrada, utilizando sua capacidade de alternar a energia mágica do ambiente entre Luar e Eclipse para superar os perigos do labirinto contra o tempo, reunir os Fragmentos de Luar, Pergaminhos dos Escribas e Cristais Lunares.
+
+### 🌗 Alternância entre Luar e Eclipse
+O labirinto combina paredes de pedra fixas (que apenas bloqueiam a passagem) com **barreiras mágicas letais** divididas em dois estados:
+* **Modo Luar:** mantém ativas as **paredes roxas** e desativa as azuis.
+* **Modo Eclipse:** mantém ativas as **paredes azuis** e desativa as roxas.
+
+No início da partida, Alvor não consegue alternar os modos — ele precisa primeiro encontrar o **Cajado Lunar**. Após coletá-lo, pode trocar entre Luar e Eclipse pressionando `E` ou `Espaço`, respeitando um tempo de recarga (*cooldown* de 1,5s) e uma verificação de segurança que impede o personagem de ficar preso dentro de uma parede ao realizar a troca.
+
+### ✨ Coletáveis e Efeitos Temporários
+A cada partida, os coletáveis são sorteados aleatoriamente nos caminhos livres do mapa, alterando a rota ideal do jogador:
+* **Cajado Lunar:** desbloqueia a habilidade de alternar entre os modos Luar e Eclipse.
+* **Fragmento (Escudo):** ativa um escudo dourado que protege Alvor de um impacto contra barreiras roxas ou azuis (ao quebrar o escudo, o personagem recebe 1 segundo de invulnerabilidade com efeito visual de piscar).
+* **Pergaminho (Intangibilidade):** permite atravessar barreiras mágicas sem sofrer dano por 3 segundos.
+* **Cristal (Velocidade):** aumenta a velocidade de movimentação de Alvor por 3 segundos.
+
+### 🌋 Pressão da Lava, Vitória e Derrota
+* **Subida da Lava:** conforme o jogador coleta 3 dos coletáveis sejam Fragmentos, Pergaminhos ou Cristais, o nível da lava avança progressivamente pelo mapa, reduzindo o espaço seguro e forçando decisões rápidas.
+* **Derrota:** ocorre instantaneamente ao encostar na lava (*hit kill*) ou ao colidir com uma barreira mágica ativa sem escudo e sem o efeito do Pergaminho.
+* **Vitória:** ocorre ao alcançar a **porta de saída** depois de coletar todos os itens necessários da fase.
+
+### 🕹️ Controles e Interface (HUD)
+* **Movimentação:** `W`, `A`, `S`, `D` ou `Setas` (com colisão separada nos eixos X e Y para deslizar suavemente pelas paredes).
+* **Alternar Luar / Eclipse:** `E` ou `Espaço`.
+* **Reiniciar partida:** `R`
+* **Feedback em tela e áudio:** o HUD exibe o estado atual (Luar, Eclipse, aviso para pegar o Cajado ou recarga), o placar de coletáveis restantes e barras regressivas de duração para os efeitos ativos, acompanhados de trilha sonora e efeitos sonoros de coleta e troca de portais.
+  
 ---
 
 ## 🏗️ Arquitetura do Projeto
