@@ -37,12 +37,11 @@ O projeto foi estruturado seguindo uma **arquitetura modular orientada a objetos
 
 | Início da Fase (Modo Luar) | Alternância para Eclipse |
 | :---: | :---: |
-| <img width="961" height="1008" alt="image" src="https://github.com/user-attachments/assets/51a5ac18-e1d7-4d4c-bc58-f8ee53515606" />| <img width="961" height="1008" alt="image" src="https://github.com/user-attachments/assets/40f49cc5-bbc4-424f-b014-98bbde1d563e" />
- |
+| <img width="961" height="1008" alt="image" src="https://github.com/user-attachments/assets/51a5ac18-e1d7-4d4c-bc58-f8ee53515606" />| <img width="961" height="1008" alt="image" src="https://github.com/user-attachments/assets/40f49cc5-bbc4-424f-b014-98bbde1d563e" /> |
 
 | Efeitos Ativos e Subida da Lava | Vitória / Game Over |
 | :---: | :---: |
-| COLE_A_IMAGEM_3_AQUI | COLE_A_IMAGEM_4_AQUI |
+| <img width="961" height="1008" alt="image" src="https://github.com/user-attachments/assets/6640d5ec-d249-4212-bd3d-b964cb0460ec" />| <img width="961" height="1008" alt="image" src="https://github.com/user-attachments/assets/754af818-3b5d-4b03-a1d5-36ec566bb7c8" />|
 
 
 
