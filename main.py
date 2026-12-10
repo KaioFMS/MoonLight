@@ -13,24 +13,21 @@ from player import Player
 #  Controles: W A S D / Setas mexem, E / ESPAÇO troca Luar/Eclipse, R reinicia
 # =====================================================================
 
-# [REMOVIDO] tamanho_jogador = 22 e velocidade_jogador = 4 (agora ficam dentro do player.py)
 
-# [ALTERADO] Antes usava canto superior esquerdo (x_inicial, y_inicial);
-# agora guarda o centro (x, y) da hitbox 22x22 na entrada do mapa
+
+
+# guarda o centro (x, y) da hitbox 22x22 na entrada do mapa
 pos_inicial = (9 * mecanicas.tamanho_tile + 32, 18 * mecanicas.tamanho_tile + 16)
 
 
-# Função original mantida: sorteia posições livres do mapa para os coletáveis
+# Função original: sorteia posições livres do mapa para os coletáveis
 def gerar_posicoes_coletaveis(quantidade):
     caminhos = mecanicas.obter_caminhos_livres(mecanicas.MAPA, mecanicas.tamanho_tile)
     return random.sample(caminhos, quantidade)
 
 
-# [REMOVIDO] A função movimentacao(x, y, paredes) foi apagada,
-# porque o movimento e a colisão agora são feitos por alvor.update()
 
-
-# [ADICIONADO] Separa paredes fixas das barreiras roxas/azuis ativas sem mexer no mecanicas.py
+# Separa paredes fixas das barreiras roxas/azuis ativas sem mexer no mecanicas.py
 def separar_paredes(gerenciador):
     paredes_fixas = []
     barreiras_magicas = []
@@ -43,7 +40,7 @@ def separar_paredes(gerenciador):
     return paredes_fixas, barreiras_magicas
 
 
-# Função original mantida: conta quantos coletáveis de cada tipo existem no mapa
+# Função original: conta quantos coletáveis de cada tipo existem no mapa
 def contar_tipos(lista_coletaveis):
     frag = 0
     perg = 0
@@ -58,7 +55,7 @@ def contar_tipos(lista_coletaveis):
     return frag, perg, cristal
 
 
-# [ADICIONADO] Desenha no canto inferior esquerdo os efeitos ativos e a barra de duração
+# Desenha no canto inferior esquerdo os efeitos ativos e a barra de duração
 def desenhar_efeitos(tela, alvor, fonte_efeito):
     efeitos = []
 
@@ -108,14 +105,14 @@ pygame.display.set_caption("Teste integrado — Alvor")
 relogio = pygame.time.Clock()
 fonte = pygame.font.SysFont("arial", 18)
 fonte_aviso = pygame.font.SysFont("arial", 28)
-fonte_efeito = pygame.font.SysFont("arial", 15, bold=True)  # [ADICIONADO] Fonte das etiquetas de efeito
+fonte_efeito = pygame.font.SysFont("arial", 15, bold=True)  #Fonte das etiquetas de efeito
 
 # Cria os objetos das mecânicas
 paredes = mecanicas.GerenciadorDeParedes()
 lava = mecanicas.Lava()
 porta = mecanicas.Porta()
 
-# [ADICIONADO] Cria o objeto Alvor (substitui x, y, pontos_*, imortal, intangivel, forma_astral e tem_cajado)
+# Cria o objeto Alvor (substitui x, y, pontos_*, imortal, intangivel, forma_astral e tem_cajado)
 alvor = Player(pos_inicial, mecanicas.comprimento, mecanicas.largura)
 
 posicoes_coletaveis = gerar_posicoes_coletaveis(12)
@@ -125,8 +122,6 @@ quantidade_frag, quantidade_perg, quantidade_cristal = contar_tipos(lista_coleta
 perdeu = False
 ganhou = False
 colidiu = False
-# [REMOVIDO] Todas as variáveis soltas antigas (x, y, total_coletados, pontos_frag, pontos_perg,
-# pontos_cristal, imortal, intangivel, forma_astral, pos_cajado_inicial, tem_cajado)
 
 while True:
     relogio.tick(60)
@@ -144,7 +139,7 @@ while True:
                     alvor.iniciar_recarga_modo()
                 som_portais.play()
 
-            # [ALTERADO] R agora chama alvor.resetar() em vez de zerar cada variável na mão
+            #  R chama alvor.resetar() em vez de zerar cada variável na mão
             if event.key == K_r:
                 perdeu = False
                 ganhou = False
@@ -157,30 +152,30 @@ while True:
                 pygame.mixer.music.play(-1)
 
     if not perdeu and not ganhou:
-        # [ALTERADO] Substitui movimentacao(x, y, ...) pelo update() do Player
+        #  Substitui movimentacao(x, y, ...) pelo update() do Player
         paredes_fixas, barreiras_magicas = separar_paredes(paredes)
         alvor.update(paredes_fixas, barreiras_magicas)
 
-        # [ALTERADO] Movido para antes do desenho e simplificado de 10 para 3 argumentos
+        # simplificado  para 3 argumentos
         for item in lista_coletaveis[:]:
             lista_coletaveis, colidiu = coletaveis.colisao_coletaveis(item, lista_coletaveis, alvor, colidiu)
             if colidiu:
                 som_coletar.play()
                 colidiu = False
 
-        # [ALTERADO] Soma os contadores guardados dentro do próprio alvor
+        #  Soma os contadores guardados dentro do próprio alvor
         total_coletados = alvor.fragmentos + alvor.pergaminhos + alvor.cristais
         lava.atualizar(total_coletados)
 
-        # [ALTERADO] Usa alvor.hitbox na lava e chama alvor.morrer() (hit kill)
+        # Usa alvor.hitbox na lava e chama alvor.morrer() (hit kill)
         if lava.tocou(alvor.hitbox):
             alvor.morrer()
 
-        # [ADICIONADO] Verifica se o Alvor morreu (seja pela lava ou por barreira roxa/azul sem escudo)
+        #  Verifica se o Alvor morreu (seja pela lava ou por barreira roxa/azul sem escudo)
         if not alvor.vivo:
             perdeu = True
 
-        # [ALTERADO] Usa alvor.hitbox em vez de retangulo_jogador
+        #  Usa alvor.hitbox em vez de retangulo_jogador
         if porta.chegou(alvor.hitbox, len(lista_coletaveis)):
             ganhou = True
 
@@ -192,7 +187,7 @@ while True:
     lava.desenhar(tela)
     paredes.desenhar(tela)
     porta.desenhar(tela)
-    alvor.desenhar(tela)  # [Desenha os sprites do Alvor no lugar do quadrado branco
+    alvor.desenhar(tela)  # Desenha os sprites do Alvor no lugar do quadrado branco
 
 
     if not alvor.tem_cajado:
